@@ -1,0 +1,14 @@
+.terraform/
+# Personal interview notes
+docs/roadmap.md
+*.tfstate*
+*.tfvars*
+*.tfplan
+*.zip
+.venv/
+.env*
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+crash.log

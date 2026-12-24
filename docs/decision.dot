@@ -1,0 +1,18 @@
+digraph decision {
+ graph [bgcolor="#f6f8fc",pad=.3,nodesep=.3,ranksep=.34,fontname="DejaVu Sans Bold",fontsize=17,fontcolor="#102e49",label="02   /   Alice requests a balance\n ",labelloc=t]
+ node [shape=box,style="rounded,filled",fillcolor="white",color="#cad9e5",fontname="DejaVu Sans",fontsize=11,margin=".18,.11",fontcolor="#102e49"]
+ edge [fontname="DejaVu Sans",fontsize=9,color="#4f7593",arrowsize=.6]
+ a [label="Valid access token + bank/balances",fillcolor="#123653",fontcolor=white]
+ b [label="Read only Alice’s partition"]
+ a -> b
+ c [label="ACC-1001 • Alice"]
+ d [label="ACC-2002 • Bob"]
+ e [label="ACC-9999 • Absent"]
+ b -> {c d e}
+ f [label="200   •   Balance",fillcolor="#c2f1e2"]
+ g [label="404   •   Same response",fillcolor="#fee1d2"]
+ c -> f
+ {d e} -> g
+ h [label="Third miss within a fixed minute\nEmit Anomaly • keep denying"]
+ g -> h
+}

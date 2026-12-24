@@ -1,0 +1,22 @@
+digraph bank {
+ graph [bgcolor="#f6f8fc", pad=.35,nodesep=.27,ranksep=.45, fontname="DejaVu Sans Bold",fontsize=18,fontcolor="#102e49",label="01   /   Enterprise Banking API Security Platform\n ",labelloc=t]
+ node [shape=box,style="rounded,filled",color="#c8d9ea",fillcolor="white",margin=".19,.12",fontname="DejaVu Sans",fontsize=11,fontcolor="#102e49"]
+ edge [fontname="DejaVu Sans", fontsize=9,color="#4f7593",fontcolor="#365774",arrowsize=.65]
+ cli [label="Local client\nOIDC ID token stays here",fillcolor="#123653",fontcolor="white"]
+ pool [label="Cognito user pool\nCode + PKCE"]
+ {rank=same cli pool}
+ cli -> pool [dir=both,label=" sign-in "]
+ waf [label="Regional AWS WAF\nManaged rules + IP limit"]
+ api [label="REST API Gateway\nJWT • scope • schema • throttle"]
+ cli -> waf [label="   access token"]
+ waf -> api
+ pool -> api [style=dashed,label="   issuer trust"]
+ fn [label="Python Lambda\nClient + scope + object checks",fillcolor="#006957",fontcolor="white"]
+ api -> fn [label="   authorized context"]
+ db [label="DynamoDB\nOwner partition + counters"]
+ logs [label="CloudWatch\nRedacted events + alarms"]
+ alert [label="SNS\nOptional confirmed email"]
+ fn -> db [dir=both,label="   scoped read"]
+ fn -> logs [label="   denial signals"]
+ logs -> alert
+}
